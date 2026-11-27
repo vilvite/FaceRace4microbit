@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satelitt-bot meny</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(
+        to top,
+        #12d633 0%,
+        #e5f5e9 25%,
+        #ffffff 65%
+      );
+      color: #222;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 40px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 60px 24px;
+        gap: 20px;
+      }
+    }
+
+.language-switch {
+  text-align: right;
+  padding: 20px 40px;
+}
+
+.language-switch button {
+  background: none;
+  border: 1px solid #ccc;
+  padding: 8px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.language-switch button:hover {
+  background: #e5f5e9;
+}
+
+  </style>
+</head>
+
+<script>
+function setLanguage(lang) {
+
+  // Update text
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+
+  // Update links
+  document.querySelectorAll('[data-' + lang + '-href]').forEach(el => {
+    el.href = el.getAttribute('data-' + lang + '-href');
+  });
+
+  // Update page language
+  document.documentElement.lang = lang;
+}
+</script>
+
+<body>
+    <div class="language-switch">
+  <button onclick="setLanguage('no')">NO</button>
+  <button onclick="setLanguage('en')">EN</button>
+</div>
+  <main>
+    <article>
+      <a data-en-href="https://makecode.microbit.org/#tutorial:47353-73348-71935-4126"
+      data-no-href="https://makecode.microbit.org/#tutorial:60176-35455-66395-37325"
+      href="https://makecode.microbit.org/#tutorial:60176-35455-66395-37325"><img src="https://raw.githubusercontent.com/vilvite/FaceRace4microbit/refs/heads/main/images/parabol.png" alt="Satelitt-bot">
+      <h2 data-en="Satelite bot"
+        data-no="Satelitt-bot">
+        Satelitt-bot</h2></a>
+      <p 
+      data-en="Learn how to program a base station that connects to the satelites on the table."
+      data-no="Lær hvordan du programmerer en basestasjon som kan koble seg til satelittene på bordet!" >
+        Lær hvordan du programmerer en basestasjon som kan koble seg til satelittene på bordet! </p>
+    </article>
+
+    <article>
+      <a href="https://makecode.microbit.org/#tutorial:github:broccolisurprise/veiledning-bitbaot/satelittNorsk"><img src="https://raw.githubusercontent.com/vilvite/FaceRace4microbit/refs/heads/main/images/satelitt.png" alt="Placeholder image">
+      <h2 data-en="Space Station Delivery"
+        data-no="Romstasjon-leveranse">Romstasjon-leveranse</h2></a>
+      <p data-en="Learn how to program a BitBot-robot to deliver supplies to the space station. (Easier, better suited for those under the age of 11.)"
+      data-no="Lær hvordan du programmerer en BitBot-robot til å levere forsyninger til romstasjonen. Litt enklere, passer best for de under 11. " ><i>Litt enklere, passer best for de under 11.</i> Lær hvordan du programmerer en BitBot-robot til å levere forsyninger til romstasjonen. </p>
+    </article>
+
+    <article>
+      <a href="https://vilvite.github.io/FaceRace4microbit/spaceboat.html"><img src="https://raw.githubusercontent.com/vilvite/FaceRace4microbit/refs/heads/main/images/rocket.png" alt="Placeholder image">
+      <h2 data-en="Remote control"
+        data-no="Fjernstyring">Fjernstyring</h2></a>
+      <p data-en="(For the youngest). Remote control a robot car with the keyboard! Ask the guide, and you'll get a pre-programmed micro:bit."
+      data-no="(For de yngste) Fjernstyr en robotbil med tastaturet! Spør Viteverten, så får dere en ferdig-programmert micro:bit." ><i>(For de yngste.)</i> Fjernstyr en robotbil med tastaturet! Spør Viteverten, så får dere en ferdig-programmert micro:bit. </p>
+    </article>
+  </main>
+</body>
+</html>
